@@ -2,26 +2,36 @@
 // The initial offline version only links to the repositories, without sample metrics.
 import { writeFileSync } from 'node:fs'
 
-let seed=152
-function random(){seed=(seed*16807)%2147483647;return seed/2147483647}
-const pick=s=>s[Math.floor(random()*s.length)]
-const alphabet='0XF45312A9067BCDEF01/01*<>{}01'.replace('<','+').replace('>','1')
-
-function rain(n,d,w,op){
- seed=152
- let out='<g font-family="monospace" font-weight="bold">'
- for(let i=0;i<n;i++){
-  let s=pick([15,16,18,19,21]),x=Math.round((i+.45)*w/n), y=Math.round(random()*d)
-  let a=op(x)*(.48+random()*.67)
-  const len=Math.min(Math.floor(d/s)-1,Math.round(6+random()*18))
-  const letters=Array.from({length:len},()=>pick(alphabet))
-  const col=letters.map((ch,j)=>`<tspan x="0" y="${s*j}" opacity="${(.07+.93*((j+1)/len)**2.4).toFixed(2)}"${j===len-1?' fill="#c2ffe6"':j>=len-3?' fill="#46ffad"':''}>${ch}</tspan>`).join('')
-  const speed=((4+random()*8)*(d/960)).toFixed(2)
-  out+=`<g transform="translate(${x} ${y})" opacity="${a.toFixed(2)}"><g style="animation:fall ${speed}s -${(random()*12).toFixed(2)}s linear infinite"><text id="s${i}" font-size="${s}" fill="#08ef91">${col}</text><use xlink:href="#s${i}" y="-${d}"/><use xlink:href="#s${i}" y="-${d*2}"/></g></g>\n`
- }
- return out+'</g>'
+// Use a single, static dot-matrix pattern behind the weekly chart.
+// Each column is a mask of six five-bit rows, like the rain in the banner.
+function matrix() {
+  const glyphs = [
+    [14, 19, 21, 25, 17, 14], [4, 12, 4, 4, 4, 14],
+    [14, 17, 1, 6, 8, 31], [31, 16, 30, 16, 16, 16],
+    [17, 10, 4, 4, 10, 17], [14, 17, 17, 31, 17, 17],
+    [14, 17, 14, 17, 17, 14], [15, 16, 14, 1, 1, 30]
+  ]
+  const dots = glyphs.map((rows, i) => {
+    let d = ''
+    rows.forEach((mask, y) => {
+      for (let x = 0; x < 5; x++)
+        if (mask & (16 >> x)) d += 'M' + x*4 + ' ' + y*4 + 'h.02'
+    })
+    return '<path id="digit' + i + '" d="' + d + '"/>'
+  }).join('')
+  let columns = ''
+  for (let col = 0; col < 10; col++) {
+    for (let j = 0; j < 7; j++) {
+      const y = ((col * col * 17 + j * 32) % 256) - 23
+      const level = ((j + col * 3) % 7 + 1) * 0.022
+      columns += '<use xlink:href="#digit' + ((j * 7 + col * 3 + j * col) % glyphs.length) +
+        '" x="' + (10 + col*40) + '" y="' + y + '" opacity="' + level.toFixed(2) + '"/>'
+    }
+  }
+  return '<defs>' + dots + '<pattern id="matrix" width="400" height="256" patternUnits="userSpaceOnUse">' +
+    '<g stroke="#46ffab" stroke-linecap="round" stroke-width="3">' + columns + '</g></pattern></defs>' +
+    '<rect width="1600" height="210" fill="url(#matrix)"/>'
 }
-const css=d=>`@keyframes fall{to{transform:translateY(${d}px)}} @media(prefers-reduced-motion:reduce){*{animation:none!important}}`
 
 export function panel(calendar) {
   const counts = calendar?.weeks.map(week =>
@@ -39,9 +49,9 @@ export function panel(calendar) {
 <title>${label} · ${caption}</title>
 <defs><linearGradient id="pulse" x1="0" y1="0" x2="0" y2="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 37) scale(63)">
 <stop stop-color="#ccffeb"/><stop offset=".5" stop-color="#32ffac"/><stop offset="1" stop-color="#046754"/></linearGradient></defs>
-<style>${css(540)}</style>
+
 <rect width="1600" height="210" fill="#010a08"/>
-${rain(88,540,1600,x=>x<70||x>1535?.58:.17)}
+${matrix()}
 <path d="M0 1H1600" stroke="#144331" stroke-width="2"/>
 <g transform="translate(39 -10) scale(1.69)">
 <text x="34" y="62" font-family="monospace" font-weight="700" font-size="27" letter-spacing="-.9" fill="#effff7">${label}</text>
@@ -79,7 +89,7 @@ async function update() {
   })
   const calendar = data.user.contributionsCollection.contributionCalendar
   if (!Number.isSafeInteger(calendar.totalContributions) || !calendar.weeks.length) throw new Error('Invalid calendar')
-  const path = '/repos/' + repo + '/contents/assets/activity.svg'
+  const path = '/repos/' + repo + '/contents/assets/weekly.svg'
   const file = await request(path, undefined, 'GET')
   const svg = panel(calendar)
   if (Buffer.from(file.content, 'base64').toString() === svg) return
@@ -90,5 +100,5 @@ async function update() {
   }, 'PUT')
 }
 
-if (process.argv.includes('--preview')) writeFileSync('assets/activity.svg', panel())
+if (process.argv.includes('--preview')) writeFileSync('assets/weekly.svg', panel())
 else if (process.argv.includes('--update')) await update()
