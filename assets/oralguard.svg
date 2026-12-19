@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="240" viewBox="0 0 900 240" role="img" aria-labelledby="title">
+<title id="title">OralGuard LK — Answer screening questions and find nearby dental clinics.</title>
+<defs>
+<linearGradient id="plate" x2=".85" y2=".6"><stop stop-color="#3b3b42"/><stop offset=".62" stop-color="#16171b"/><stop offset="1" stop-color="#08090a"/></linearGradient>
+<linearGradient id="edge"><stop stop-color="#4b4b52"/><stop offset=".2" stop-color="#aaacb6"/><stop offset=".43" stop-color="#424249"/><stop offset=".5" stop-color="#19191e"/><stop offset=".52" stop-color="#333339"/><stop offset=".9" stop-color="#1d1e22"/><stop offset="1" stop-color="#747078"/></linearGradient>
+<linearGradient id="silver" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".52" stop-color="#bdbec5"/><stop offset="1" stop-color="#63646f"/></linearGradient>
+<linearGradient id="laser" x2="0" y2="1"><stop stop-color="#ff1026" stop-opacity="0"/><stop offset="1" stop-color="#ff1729" stop-opacity=".7"/></linearGradient>
+<linearGradient id="red" x2=".75" y2="1"><stop stop-color="#ff7880"/><stop offset=".4" stop-color="#ff243f"/><stop offset=".89" stop-color="#c3001d"/><stop offset="1" stop-color="#65000b"/></linearGradient>
+<radialGradient id="haze"><stop stop-color="#8c1426" stop-opacity=".6"/><stop offset="1" stop-color="#650818" stop-opacity="0"/></radialGradient>
+<radialGradient id="fade"><stop stop-color="#fff"/><stop offset="1" stop-color="#111"/></radialGradient>
+<mask id="mask"><ellipse cx="157" cy="121" rx="188" ry="150" fill="url(#fade)"/></mask>
+</defs>
+<style>
+@media (prefers-reduced-motion:no-preference) {
+ .hover{animation:float 4s ease-in-out infinite}
+ .scan{animation:scan 3.2s ease-in-out infinite}
+ .trace{animation:trace 3s linear infinite}
+ .ping{animation:ping 3.2s ease-out infinite}
+}
+@keyframes float{0%,100%{transform:translateY(2px)}50%{transform:translateY(-8px)}}
+@keyframes scan{0%,100%{transform:translateY(-35px)}50%{transform:translateY(40px)}}
+@keyframes trace{to{stroke-dashoffset:-120}}
+@keyframes ping{0%{transform:scale(.3);opacity:.1}20%{opacity:1}100%{transform:scale(1.4);opacity:0}}
+</style>
+<rect width="900" height="240" rx="11" fill="#0c0c0f"/>
+<ellipse cx="154" cy="120" rx="170" ry="145" fill="url(#haze)"/>
+<g mask="url(#mask)" stroke="#5f5058" stroke-width=".85"><path d="M-193 0l446 242m-446 0L253 0"/><path d="M-165 0l446 242m-446 0L281 0"/><path d="M-137 0l446 242m-446 0L309 0"/><path d="M-109 0l446 242m-446 0L337 0"/><path d="M-81 0l446 242m-446 0L365 0"/><path d="M-53 0l446 242m-446 0L393 0"/><path d="M-25 0l446 242m-446 0L421 0"/><path d="M3 0l446 242m-446 0L449 0"/><path d="M31 0l446 242m-446 0L477 0"/><path d="M59 0l446 242m-446 0L505 0"/><path d="M87 0l446 242m-446 0L533 0"/><path d="M115 0l446 242m-446 0L561 0"/><path d="M143 0l446 242m-446 0L589 0"/><path d="M171 0l446 242m-446 0L617 0"/><path d="M199 0l446 242m-446 0L645 0"/><path d="M227 0l446 242m-446 0L673 0"/><path d="M255 0l446 242m-446 0L701 0"/></g>
+<path d="M25 31h12m-6 -6v12" stroke="#a9a6aa" stroke-width="1.4"/><path d="M277 209h12m-6 -6v12" stroke="#a9a6aa" stroke-width="1.4"/>
+<g transform="translate(156 163)"><path d="M-105 0l105 49 105 -49v8l-105 49 -105 -49Z" fill="url(#edge)" stroke="#09090b"/>
+ <path d="M0 -49l105 49 -105 49 -105 -49Z" fill="url(#plate)" stroke="#a6a6ad" stroke-width="1.5"/></g><g transform="translate(156 151)"><path d="M-105 0l105 49 105 -49v7l-105 49 -105 -49Z" fill="url(#red)" stroke="#09090b"/>
+ <path d="M0 -49l105 49 -105 49 -105 -49Z" fill="url(#plate)" stroke="#ff3c4f" stroke-width="1.5"/></g>
+ <g transform="matrix(.9 .42 -.9 .42 156 102)">
+ <path d="M3 16h86m-83 9h106M19 29v81M81 3v105M5 78h105M5 88h105M35 52v59m25 -60v62M56 29v16H29M86 46h25" stroke="#76767d" fill="none" stroke-width="1.4"/>
+ <path d="M110 71H72V49H55" stroke="#ff2643" stroke-width="5" fill="none"/>
+ <path class="trace" d="M110 71H72V49H55" stroke="#fff" stroke-width="2" stroke-dasharray="7 33" fill="none"/></g>
+ <g transform="translate(156 150) scale(1 .44)"><circle class="ping" r="41" fill="none" stroke="#ff3951" stroke-width="3"/><circle fill="#ff3045" r="11"/></g>
+ <g class="hover">
+ <path d="M156 143C146 125 115 94 115 72A41 41 0 0 1 197 72C197 97 165 132 156 143" fill="#7e071a" transform="translate(-7 -2)" stroke="#f13d54" stroke-width="1.6"/>
+ <path d="M156 143C146 125 115 94 115 72A41 41 0 0 1 197 72C197 97 165 132 156 143" fill="url(#red)" stroke="#ff8287" stroke-width="1.5"/>
+ <circle cx="156" cy="72" r="28" fill="#19171d" stroke="#ff7680" stroke-width="2"/>
+ <path d="M156 55v34m-17 -17h34" stroke="#f8f8fa" stroke-width="11"/></g>
+<text x="306" y="48" font-size="23" font-family="monospace" fill="#c0bec5" letter-spacing="1.3"><tspan fill="#ff465b">02 /</tspan><tspan dx="12">REACT NATIVE  /  TYPESCRIPT</tspan></text>
+<g font-family="Arial, Helvetica, sans-serif" fill="#f7f7f9">
+<text x="304" y="111" font-weight="700" font-size="53" letter-spacing="-2.1">OralGuard LK</text>
+<text x="306" y="161" fill="#d0cfd4" font-size="31">Answer screening questions and<tspan x="306" dy="37">find nearby dental clinics.</tspan></text>
+</g>
+<path d="M837 57l25 -25m-24 0h24v24" stroke="#ff4054" stroke-width="4" fill="none"/>
+</svg>
