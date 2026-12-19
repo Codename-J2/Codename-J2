@@ -7,22 +7,22 @@ export function panel(calendar) {
     week.contributionDays.reduce((sum, day) => sum + day.contributionCount, 0))
   const peak = counts && Math.max(1, ...counts)
   const label = counts ? calendar.totalContributions.toLocaleString('en-US') + ' contributions' : 'More on GitHub'
-  const caption = counts ? 'PAST YEAR  /  BY WEEK' : 'PUBLIC REPOSITORIES'
+  const caption = counts ? 'LAST 12 MONTHS  /  WEEKLY' : 'PUBLIC REPOSITORIES'
   const bars = Array.from({ length: counts?.length ?? 53 }, (_, i) => {
     const x = 374 + i * 8.2
     const h = counts ? 2 + 36 * counts[i] / peak : 3 + 29 * Math.abs(Math.sin(i / 5) * Math.cos(i / 3.4))
-    const colour = counts ? (counts[i] ? '#ff4055' : '#5a575f') : 'url(#pulse)'
+    const colour = counts ? (counts[i] ? '#27efa6' : '#1e403b') : 'url(#pulse)'
     return '<path d="M' + x.toFixed(1) + ' ' + (68 - h).toFixed(1) + 'v' + (2*h).toFixed(1) + '" stroke="' + colour + '"/>'
   }).join('\n')
   return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="136" viewBox="0 0 900 136" role="img">
 <title>${label} · ${caption}</title>
 <defs><linearGradient id="pulse" x1="0" y1="0" x2="0" y2="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 37) scale(63)">
-<stop stop-color="#ffd3d5"/><stop offset=".5" stop-color="#ff334b"/><stop offset="1" stop-color="#760014"/></linearGradient></defs>
-<rect width="900" height="136" rx="11" fill="#0c0c0f"/>
-<text x="34" y="62" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="31" letter-spacing="-.9" fill="#fafafa">${label}</text>
-<text x="35" y="96" font-family="monospace" font-size="18" letter-spacing="1.4" fill="#c2bfc6">${caption}</text>
+<stop stop-color="#ccffeb"/><stop offset=".5" stop-color="#32ffac"/><stop offset="1" stop-color="#046754"/></linearGradient></defs>
+<rect width="900" height="136" rx="11" fill="#020c0e"/>
+<text x="34" y="62" font-family="monospace" font-weight="700" font-size="27" letter-spacing="-.9" fill="#effff7">${label}</text>
+<text x="35" y="96" font-family="monospace" font-size="18" letter-spacing="1.4" fill="#83bfa8">${caption}</text>
 <g stroke-width="4.8" stroke-linecap="round">${bars}</g>
-<path d="M837 80l25 -25m-24 0h24v24" stroke="#ff4054" stroke-width="4" fill="none"/>
+<path d="M837 80l25 -25m-24 0h24v24" stroke="#31f2ac" stroke-width="4" fill="none"/>
 </svg>\n`
 }
 
