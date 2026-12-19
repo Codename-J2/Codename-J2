@@ -7,6 +7,6 @@
 
 I’m **Janindu**, a computer science student at IIT Sri Lanka on the University of Westminster programme. I build mobile apps and the APIs behind them. I’m also interested in computer vision and software testing.
 
-<img src="./assets/orbit.svg" width="100%" alt="Skill Orbit · Claude, ChatGPT, VS Code, Python, React, Flutter, Git and TypeScript circling my JE monogram">
+<img src="./assets/galaxy.svg" width="100%" alt="Skill Orbit · Claude, ChatGPT, VS Code, Python, React, Flutter, Git and TypeScript orbiting a luminous spiral galaxy">
 
 <a href="https://github.com/Janindu-Ekanayake?tab=repositories"><img src="./assets/activity.svg" width="100%" alt="Explore my public repositories and GitHub activity"></a>
