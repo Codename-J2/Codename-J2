@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="136" viewBox="0 0 900 136" role="img">
-<title>129 contributions · LAST 12 MONTHS  /  WEEKLY</title>
+<title>139 contributions · LAST 12 MONTHS  /  WEEKLY</title>
 <defs><linearGradient id="pulse" x1="0" y1="0" x2="0" y2="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 37) scale(63)">
 <stop stop-color="#ccffeb"/><stop offset=".5" stop-color="#32ffac"/><stop offset="1" stop-color="#046754"/></linearGradient></defs>
 <rect width="900" height="136" rx="11" fill="#020c0e"/>
-<text x="34" y="62" font-family="monospace" font-weight="700" font-size="27" letter-spacing="-.9" fill="#effff7">129 contributions</text>
-<text x="35" y="96" font-family="monospace" font-size="18" letter-spacing="1.4" fill="#83bfa8">PAST YEAR  /  BY WEEK</text>
+<text x="34" y="62" font-family="monospace" font-weight="700" font-size="27" letter-spacing="-.9" fill="#effff7">139 contributions</text>
+<text x="35" y="96" font-family="monospace" font-size="18" letter-spacing="1.4" fill="#83bfa8">LAST 12 MONTHS  /  WEEKLY</text>
 <g stroke-width="4.8" stroke-linecap="round"><path d="M374.0 66.0v4.0" stroke="#1e403b"/>
 <path d="M382.2 66.0v4.0" stroke="#1e403b"/>
 <path d="M390.4 66.0v4.0" stroke="#1e403b"/>
@@ -57,6 +57,6 @@
 <path d="M775.8 66.0v4.0" stroke="#1e403b"/>
 <path d="M784.0 66.0v4.0" stroke="#1e403b"/>
 <path d="M792.2 64.6v6.7" stroke="#27efa6"/>
-<path d="M800.4 64.0v8.1" stroke="#27efa6"/></g>
+<path d="M800.4 57.2v21.7" stroke="#27efa6"/></g>
 <path d="M837 80l25 -25m-24 0h24v24" stroke="#31f2ac" stroke-width="4" fill="none"/>
 </svg>
